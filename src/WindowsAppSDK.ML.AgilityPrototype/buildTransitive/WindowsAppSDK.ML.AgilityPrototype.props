@@ -1,0 +1,19 @@
+<Project>
+
+  <!--
+    Imported automatically into any project that references the
+    WindowsAppSDK.ML.AgilityPrototype NuGet package.
+
+    The "Agility" deployment model: the app carries its own copy of the Windows App SDK ML
+    binaries (self-contained) so it runs even with no Windows App SDK Runtime installed, while
+    the underlying Microsoft.Windows.AI.MachineLearning.dll is redirected to the Windows App SDK
+    Runtime package when one is present on the device. The consuming app keeps using the real
+    Microsoft.Windows.AI.MachineLearning APIs directly — this package does not re-wrap them.
+  -->
+  <PropertyGroup>
+    <!-- Carry the Windows App SDK ML binaries with the app by default. Consumers can opt out
+         by setting this to false before this package's props are imported. -->
+    <WindowsAppSDKSelfContained Condition="'$(WindowsAppSDKSelfContained)' == ''">true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+
+</Project>

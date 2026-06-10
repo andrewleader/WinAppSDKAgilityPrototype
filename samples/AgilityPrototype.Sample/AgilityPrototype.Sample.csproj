@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!--
+      Targets net8.0 always so the sample builds everywhere. On Windows it also targets a
+      Windows TFM so it can call the real Microsoft.Windows.AI.MachineLearning APIs.
+    -->
+    <TargetFrameworks>net8.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(OS)' == 'Windows_NT'">net8.0;net8.0-windows10.0.19041.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>AgilityPrototype.Sample</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WindowsAppSDK.ML.AgilityPrototype\WindowsAppSDK.ML.AgilityPrototype.csproj" />
+  </ItemGroup>
+
+</Project>
