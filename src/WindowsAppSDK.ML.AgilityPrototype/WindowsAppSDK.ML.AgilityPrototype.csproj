@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      The library always builds for a platform-agnostic target so that the Agility
+      resolution logic and the version-check API can be built and unit tested on any
+      OS. The Windows target (which references the real Microsoft.WindowsAppSDK.ML
+      package and calls ExecutionProviderCatalog) is only added when building on
+      Windows, where the Windows App SDK projections are available.
+    -->
+    <TargetFrameworks>net8.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(OS)' == 'Windows_NT'">net8.0;net8.0-windows10.0.19041.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>WindowsAppSDK.ML.AgilityPrototype</RootNamespace>
+
+    <!-- NuGet packaging metadata -->
+    <IsPackable>true</IsPackable>
+    <PackageId>WindowsAppSDK.ML.AgilityPrototype</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Windows App SDK Agility Prototype</Authors>
+    <Description>
+      Prototype of the "Agility SDK" pattern for Windows App SDK ML. The consuming app
+      self-carries the Microsoft.WindowsAppSDK.ML binaries, but automatically defers to
+      the Windows App SDK Runtime package when it is present on the device. Exposes an
+      API to report which version of Windows App SDK ML is in use.
+    </Description>
+    <PackageTags>WindowsAppSDK;ML;MachineLearning;AgilitySDK;ONNX;WinML</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!--
+    On Windows, reference the real Windows App SDK ML package. Microsoft.WindowsAppSDK.ML
+    carries the self-contained ONNX runtime binaries, and Microsoft.WindowsAppSDK provides
+    the C#/WinRT projections (including Microsoft.Windows.AI.MachineLearning).
+  -->
+  <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
+    <PackageReference Include="Microsoft.WindowsAppSDK.ML" Version="2.1.70" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.250907003" />
+  </ItemGroup>
+
+</Project>
