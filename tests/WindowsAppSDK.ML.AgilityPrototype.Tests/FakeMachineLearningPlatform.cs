@@ -10,10 +10,5 @@ internal sealed class FakeMachineLearningPlatform : IMachineLearningPlatform
 
     public RuntimePackageInfo? RuntimePackage { get; init; }
 
-    public IReadOnlyList<ExecutionProviderInfo> Providers { get; init; } =
-        new[] { new ExecutionProviderInfo("Cpu") };
-
     public RuntimePackageInfo? TryGetRuntimePackage() => RuntimePackage;
-
-    public IReadOnlyList<ExecutionProviderInfo> FindAllProviders() => Providers;
 }

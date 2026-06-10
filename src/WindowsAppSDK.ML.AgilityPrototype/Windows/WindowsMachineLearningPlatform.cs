@@ -1,21 +1,21 @@
 #if WINDOWS
 using System.Linq;
 
-using Microsoft.Windows.AI.MachineLearning;
-
 using Windows.ApplicationModel;
 using Windows.Management.Deployment;
 
 namespace WindowsAppSDK.ML.AgilityPrototype.Windows;
 
 /// <summary>
-/// Windows specific <see cref="IMachineLearningPlatform"/> implementation backed by the real
-/// Windows App SDK ML APIs. It detects the Windows App SDK Runtime package via the package
-/// manager and enumerates execution providers through <see cref="ExecutionProviderCatalog"/>.
+/// Windows specific <see cref="IMachineLearningPlatform"/> implementation. It detects the
+/// Windows App SDK Runtime package via the package manager so the version-check API can report
+/// whether the runtime package or the self-carried binaries are in use.
 /// </summary>
 /// <remarks>
 /// This type is only compiled into the Windows target of the library, where the
-/// Microsoft.WindowsAppSDK.ML package and its projections are available.
+/// Microsoft.WindowsAppSDK.ML package and its projections are available. It intentionally does
+/// not wrap any Windows App SDK ML API (such as <c>ExecutionProviderCatalog</c>) — consumers call
+/// those directly.
 /// </remarks>
 internal sealed class WindowsMachineLearningPlatform : IMachineLearningPlatform
 {
@@ -55,16 +55,6 @@ internal sealed class WindowsMachineLearningPlatform : IMachineLearningPlatform
             // the self-carried binaries.
             return null;
         }
-    }
-
-    /// <inheritdoc />
-    public IReadOnlyList<ExecutionProviderInfo> FindAllProviders()
-    {
-        ExecutionProviderCatalog catalog = ExecutionProviderCatalog.GetDefault();
-        return catalog
-            .FindAllProviders()
-            .Select(static provider => new ExecutionProviderInfo(provider.Name))
-            .ToArray();
     }
 
     private static Version ToVersion(Package package)

@@ -30,6 +30,13 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
+  <!-- Deliver the Agility deployment props to consuming projects. -->
+  <ItemGroup>
+    <None Include="buildTransitive\WindowsAppSDK.ML.AgilityPrototype.props"
+          Pack="true"
+          PackagePath="buildTransitive\WindowsAppSDK.ML.AgilityPrototype.props" />
+  </ItemGroup>
+
   <!--
     On Windows, reference the real Windows App SDK ML package. Microsoft.WindowsAppSDK.ML
     carries the self-contained ONNX runtime binaries, and Microsoft.WindowsAppSDK provides

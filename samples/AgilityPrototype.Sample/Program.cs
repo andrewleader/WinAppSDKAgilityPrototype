@@ -1,5 +1,9 @@
 using WindowsAppSDK.ML.AgilityPrototype;
 
+#if WINDOWS
+using Microsoft.Windows.AI.MachineLearning;
+#endif
+
 Console.WriteLine("Windows App SDK ML Agility Prototype sample");
 Console.WriteLine("===========================================");
 Console.WriteLine();
@@ -22,17 +26,25 @@ else
 
 Console.WriteLine();
 
-// 2. Enumerate the available execution providers via ExecutionProviderCatalog.FindAllProviders().
-Console.WriteLine("Execution providers:");
-IReadOnlyList<ExecutionProviderInfo> providers = WindowsMLAgility.FindAllProviders();
+// 2. Enumerate the available execution providers by calling the REAL Windows App SDK ML API
+//    directly. The Agility package does not re-wrap this; the app uses
+//    Microsoft.Windows.AI.MachineLearning.ExecutionProviderCatalog as-is, and the underlying
+//    DLL is the self-carried or runtime one depending on what is present on the device.
+Console.WriteLine("Execution providers (ExecutionProviderCatalog.FindAllProviders):");
+#if WINDOWS
+ExecutionProviderCatalog catalog = ExecutionProviderCatalog.GetDefault();
+var providers = catalog.FindAllProviders();
 if (providers.Count == 0)
 {
     Console.WriteLine("  (none reported)");
 }
 else
 {
-    foreach (ExecutionProviderInfo provider in providers)
+    foreach (var provider in providers)
     {
         Console.WriteLine($"  - {provider.Name}");
     }
 }
+#else
+Console.WriteLine("  (run on Windows to query ExecutionProviderCatalog.FindAllProviders())");
+#endif

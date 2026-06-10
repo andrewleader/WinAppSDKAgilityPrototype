@@ -1,15 +1,15 @@
 namespace WindowsAppSDK.ML.AgilityPrototype;
 
 /// <summary>
-/// Abstraction over the platform specific pieces that the Agility resolver needs in order
-/// to decide which Windows App SDK ML implementation to use. Implementations provide the
-/// version of the self-carried binaries, detect whether a Windows App SDK Runtime package
-/// is present, and enumerate execution providers from the underlying ML stack.
+/// Abstraction over the platform specific pieces that the Agility resolver needs in order to
+/// report which Windows App SDK ML implementation is active. Implementations provide the version
+/// of the self-carried binaries and detect whether a Windows App SDK Runtime package is present.
 /// </summary>
 /// <remarks>
-/// This abstraction keeps the Agility resolution logic platform agnostic and unit testable.
-/// The real Windows implementation calls into the Windows App SDK ML APIs, while tests can
-/// supply a fake to exercise both the self-contained and runtime branches.
+/// This seam keeps the version-reporting logic platform agnostic and unit testable. It is
+/// deliberately tiny: it does <b>not</b> re-expose the Windows App SDK ML API surface (for example
+/// <c>ExecutionProviderCatalog</c>). Consumers call those real APIs directly; this package only
+/// decides which deployment is in use and reports its version.
 /// </remarks>
 public interface IMachineLearningPlatform
 {
@@ -27,11 +27,4 @@ public interface IMachineLearningPlatform
     /// otherwise <see langword="null"/>.
     /// </returns>
     RuntimePackageInfo? TryGetRuntimePackage();
-
-    /// <summary>
-    /// Enumerates the execution providers reported by the underlying Windows App SDK ML
-    /// <c>ExecutionProviderCatalog</c>.
-    /// </summary>
-    /// <returns>The execution providers available on the device.</returns>
-    IReadOnlyList<ExecutionProviderInfo> FindAllProviders();
 }

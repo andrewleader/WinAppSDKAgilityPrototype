@@ -24,21 +24,20 @@ public class WindowsMLAgilityTests
     }
 
     [Fact]
-    public void FindAllProviders_ReturnsProvidersFromPlatform()
+    public void GetVersionInfo_WithNoRuntimePackage_ReportsSelfContained()
     {
         var platform = new FakeMachineLearningPlatform
         {
-            Providers = new[]
-            {
-                new ExecutionProviderInfo("Cpu"),
-                new ExecutionProviderInfo("Dml"),
-            },
+            SelfContainedVersion = new Version(2, 1, 70, 0),
+            RuntimePackage = null,
         };
         WindowsMLAgility.UsePlatform(platform);
 
-        IReadOnlyList<ExecutionProviderInfo> providers = WindowsMLAgility.FindAllProviders();
+        MachineLearningVersionInfo info = WindowsMLAgility.GetVersionInfo();
 
-        Assert.Equal(new[] { "Cpu", "Dml" }, providers.Select(p => p.Name));
+        Assert.False(info.IsRuntimePackage);
+        Assert.Equal(MachineLearningSource.SelfContained, info.Source);
+        Assert.Equal(new Version(2, 1, 70, 0), info.Version);
     }
 
     [Fact]

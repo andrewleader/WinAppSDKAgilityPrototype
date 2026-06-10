@@ -19,13 +19,6 @@ internal sealed class DefaultMachineLearningPlatform : IMachineLearningPlatform
 
     /// <inheritdoc />
     public RuntimePackageInfo? TryGetRuntimePackage() => null;
-
-    /// <inheritdoc />
-    public IReadOnlyList<ExecutionProviderInfo> FindAllProviders() =>
-        // The self-carried Windows App SDK ML binaries always provide a CPU execution
-        // provider. Off Windows we cannot query the real catalog, so we report the provider
-        // that is guaranteed to exist to keep the prototype demonstrable everywhere.
-        new[] { new ExecutionProviderInfo("Cpu") };
 }
 
 /// <summary>

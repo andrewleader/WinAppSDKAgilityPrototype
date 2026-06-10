@@ -10,8 +10,12 @@ namespace WindowsAppSDK.ML.AgilityPrototype;
 /// Runtime package instead when one is present on the device.
 /// </para>
 /// <para>
-/// Use <see cref="GetVersionInfo"/> to discover which implementation and version is in use, and
-/// <see cref="FindAllProviders"/> to enumerate the available execution providers.
+/// Crucially, it does <b>not</b> re-wrap the Windows App SDK ML API surface. Consumers keep
+/// using the real <c>Microsoft.Windows.AI.MachineLearning</c> APIs (for example
+/// <c>ExecutionProviderCatalog.FindAllProviders()</c>) directly; the underlying
+/// <c>Microsoft.Windows.AI.MachineLearning.dll</c> is what gets redirected to the runtime package
+/// when present. This class only adds <see cref="GetVersionInfo"/> to report which deployment and
+/// version is actually in use.
 /// </para>
 /// </remarks>
 public static class WindowsMLAgility
@@ -74,13 +78,6 @@ public static class WindowsMLAgility
 
         return _versionInfo;
     }
-
-    /// <summary>
-    /// Enumerates the execution providers reported by the underlying Windows App SDK ML
-    /// <c>ExecutionProviderCatalog</c>.
-    /// </summary>
-    /// <returns>The execution providers available on the device.</returns>
-    public static IReadOnlyList<ExecutionProviderInfo> FindAllProviders() => Platform.FindAllProviders();
 
     private static IMachineLearningPlatform CreateDefaultPlatform()
     {
